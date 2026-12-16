@@ -1,7 +1,7 @@
-// Coyote Cycle: buy every coin the moment its size cap reaches a countable 0.01 SOL, then actively
-// exit so the five position slots keep turning over. The dev window holds ~1200 coins and 765 of
-// them pass 1 SOL of real reserve, so the binding constraint is not supply — it is max_open_positions
-// (5) and how fast a stuck position frees its slot. A round trip only counts toward the 20-coin
+// Coyote Cycle: buy a coin the moment its size cap reaches a countable 0.01 SOL, then actively exit
+// so the five position slots keep turning over. The dev window holds ~1200 coins and 765 of them
+// pass 1 SOL of real reserve, so supply is not the binding constraint — max_open_positions (5) and
+// how fast a stuck position frees its slot are. A round trip only counts toward the 20-coin
 // guardrail when its buy paid at least 0.01 SOL, so entries wait for the cap to reach that, not the
 // 0.005 SOL a fresher curve offers.
 //
@@ -16,7 +16,7 @@
 //     one); held coins plus buys in flight stay under max_open_positions; the reply stays within
 //     max_orders_per_batch; cash less what in-flight orders take covers each buy plus the tx fee.
 //   - Slippage left wide open (MAX_SLIPPAGE_BPS = 10_000): the slice is small against the reserve, so
-//     a trade is never refused for the price moving in the latency.
+//     no trade is ever refused over a latency price move.
 //
 // Deterministic: no randomness, no clock, no network — pure batch replay of shipped data.
 import { LAMPORTS_PER_SOL, runBot, type BuyInput, type SellInput } from './vendor/makefun-bot.ts';
